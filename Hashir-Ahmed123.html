@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Navbar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e8f0ff;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1a2a55;
+    padding: 15px 20px;
+    color: white;
+    position: relative;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Menu */
+.nav-links {
+    list-style: none;
+    display: flex;
+    transition: all 0.4s ease;
+}
+
+.nav-links li {
+    margin: 0 10px;
+}
+
+/* Link animation */
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    padding: 8px 12px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* underline animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: #00c3ff;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #ff6b6b;
+}
+
+/* Buttons */
+.btn {
+    border: 1px solid white;
+    border-radius: 5px;
+    background: rgba(255, 107, 107, 0.12);
+}
+
+/* Hamburger */
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Rotate animation */
+#menu-checkbox:checked + .menu-toggle {
+    transform: rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        background: #333;
+        position: absolute;
+        top: 60px;
+        left: 0;
+
+        /* animation hidden state */
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Slide down animation */
+    #menu-checkbox:checked ~ .nav-links {
+        max-height: 300px;
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Hashir's Site</div>
+
+    <!-- Checkbox -->
+    <input type="checkbox" id="menu-checkbox" hidden>
+
+    <!-- Hamburger -->
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <!-- Links -->
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#" class="btn">Login</a></li>
+        <li><a href="#" class="btn">Signup</a></li>
+    </ul>
+</nav>
+
+</body>
+</html>
